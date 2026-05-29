@@ -1,1 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Tatyana Kanzaveli">
+  <meta name="copyright" content="© 2026 Tatyana Kanzaveli. All rights reserved.">
+  <title>The Screening Gap — NSCLC Strategic Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #E85A20;
+      --orange-light: rgba(232,90,32,0.12);
+      --orange-glow: rgba(232,90,32,0.25);
+      --ink: #0D0D0D;
+      --ink-soft: #2A2A2A;
+      --gray: #6B6B6B;
+      --gray-light: #E8E4DE;
+      --cream: #FAF8F4;
+      --white: #FFFFFF;
+      --border: rgba(0,0,0,0.08);
+    }
 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--ink);
+      color: var(--white);
+      padding: 80px 24px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--orange-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      max-width: 700px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--orange);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 560px;
+      margin-top: 16px;
+      line-height: 1.7;
+    }
+
+    .hero-byline {
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+    }
+
+    .hero-byline span {
+      color: var(--orange);
+      font-weight: 500;
+    }
+
+    /* ── NAV DOTS ── */
+    .nav-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-bar a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      padding: 14px 16px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav-bar a:hover {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink-soft);
+    }
+
+    p {
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+    }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote {
+      border-left: 3px solid var(--orange);
+      padding: 16px 24px;
+      margin: 32px 0;
+      background: var(--orange-light);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .pull-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* ── DATA CARDS ── */
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .data-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .data-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .data-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--orange);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .data-card:hover::after { opacity: 1; }
+
+    .data-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .data-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--gray);
+      line-height: 1.4;
+    }
+
+    /* ── CORRELATION BLOCKS ── */
+    .correlation-block {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .correlation-number {
+      position: absolute;
+      top: 24px; right: 28px;
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--orange);
+      opacity: 0.12;
+      line-height: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 0;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: var(--orange-light);
+      color: var(--orange);
+      border: 1px solid rgba(232,90,32,0.2);
+    }
+
+    /* ── FRAMEWORK TABLE ── */
+    .framework-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 0.88rem;
+    }
+
+    .framework-table th {
+      background: var(--ink);
+      color: var(--white);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .framework-table th:first-child { border-radius: 8px 0 0 0; }
+    .framework-table th:last-child { border-radius: 0 8px 0 0; }
+
+    .framework-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-soft);
+      vertical-align: top;
+    }
+
+    .framework-table tr:last-child td { border-bottom: none; }
+    .framework-table tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+
+    .td-highlight {
+      color: var(--orange);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      margin: 24px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: var(--gray-light);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -24px; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 2px solid var(--cream);
+    }
+
+    .timeline-phase {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .timeline-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin: 0;
+    }
+
+    /* ── CTA ── */
+    .cta-block {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 48px 36px;
+      margin: 48px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-block::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, var(--orange-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-block h2 {
+      color: var(--white);
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .cta-block p {
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+
+    .cta-pill {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 12px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      margin-top: 0;
+    }
+
+    footer .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    footer .footer-sub {
+      font-size: 0.78rem;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    footer .footer-copy {
+      font-size: 0.72rem;
+      color: #aaa;
+      margin-top: 4px;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--orange);
+      margin: 20px 0;
+      border-radius: 2px;
+    }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight-box {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 24px 24px;
+      margin: 28px 0;
+    }
+
+    .highlight-box p {
+      color: rgba(255,255,255,0.8);
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .highlight-box strong {
+      color: var(--orange);
+    }
+
+    /* ── ANIMATE IN ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1, .hero-sub, .hero-label, .hero-byline {
+      animation: fadeUp 0.6s ease-out both;
+    }
+    .hero-label    { animation-delay: 0.05s; }
+    .hero h1       { animation-delay: 0.15s; }
+    .hero-sub      { animation-delay: 0.25s; }
+    .hero-byline   { animation-delay: 0.35s; }
+
+    @media (max-width: 600px) {
+      .data-grid { grid-template-columns: 1fr 1fr; }
+      .framework-table { font-size: 0.8rem; }
+      .framework-table td, .framework-table th { padding: 10px 12px; }
+      section { padding: 48px 0 36px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-label">Strategic Brief · NSCLC Early Detection</div>
+    <h1>The Screening<br>Criteria Are<br><em>30 Years Late</em></h1>
+    <p class="hero-sub">
+      Global lung cancer epidemiology has fundamentally shifted. The populations now bearing the highest burden of NSCLC are the same ones current screening guidelines were never designed to find.
+    </p>
+    <div class="hero-byline">
+      Prepared by <span>Tatyana Kanzaveli</span> &nbsp;·&nbsp; May 2026
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-bar" aria-label="Brief sections">
+  <a href="#act1">The Problem</a>
+  <a href="#act2">The Data</a>
+  <a href="#correlations">Correlations</a>
+  <a href="#framework">Framework</a>
+  <a href="#roadmap">Roadmap</a>
+</nav>
+
+<!-- ACT 1 -->
+<section id="act1">
+  <div class="container">
+    <div class="section-label">Act I — The Broken Baseline</div>
+    <h2>Screening Was Built for a World That No Longer Exists</h2>
+    <div class="divider"></div>
+
+    <p>
+      The U.S. Preventive Services Task Force (USPSTF) criteria require patients to be aged 50–80 with a 20 pack-year smoking history to qualify for annual low-dose CT lung cancer screening. These criteria were developed based on epidemiology from the 1980s and 1990s — when lung cancer was overwhelmingly a smoker's disease, predominantly male, predominantly Western.
+    </p>
+
+    <div class="pull-quote">
+      <p>"Susan Wojcicki received a late-stage lung cancer diagnosis in 2022 despite having no known risk factors — a devastating reminder that the disease is often caught far too late."</p>
+    </div>
+
+    <p>
+      She was not an outlier. She was a data point in a rapidly growing population — never-smokers, women, younger adults, and individuals of East Asian descent — who are now being diagnosed with NSCLC in rising numbers, consistently at late stage, and systematically excluded from the screening net.
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        The core problem: <strong>screening eligibility criteria are static, binary, and smoking-centric</strong> in a disease that has become multifactorial, global, and increasingly non-smoking-attributable. Every year the criteria go unreformed, a measurable number of early-stage cases become late-stage diagnoses.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ACT 2 -->
+<section id="act2">
+  <div class="container">
+    <div class="section-label">Act II — What the Data Shows</div>
+    <h2>The Epidemiological Evidence Is Unambiguous</h2>
+    <div class="divider"></div>
+
+    <p>
+      Five interlocking data patterns, drawn from GLOBOCAN, IARC, and peer-reviewed subtype analyses, make the case for urgent screening reform.
+    </p>
+
+    <div class="data-grid">
+      <div class="data-card">
+        <div class="data-number">2.48M</div>
+        <div class="data-label">Global lung cancer cases in 2022 — 85% are NSCLC</div>
+      </div>
+      <div class="data-card">
+        <div class="data-number">185</div>
+        <div class="data-label">Countries where adenocarcinoma now leads among women — up from a fraction a decade ago</div>
+      </div>
+      <div class="data-card">
+        <div class="data-number">61.9%</div>
+        <div class="data-label">Of global lung cancer mortality occurring in Asia — the population least served by current Western criteria</div>
+      </div>
+      <div class="data-card">
+        <div class="data-number">4.62M</div>
+        <div class="data-label">Projected annual cases by 2050 — nearly double today's burden</div>
+      </div>
+    </div>
+
+    <h3>The Histology Shift Is the Smoking Gun</h3>
+    <p>
+      Adenocarcinoma — the subtype most prevalent in never-smokers and women — has overtaken squamous cell carcinoma as the dominant NSCLC subtype globally. Squamous cell carcinoma is strongly smoking-associated. Adenocarcinoma is not. This shift is not a statistical artifact; it represents a genuine change in who gets lung cancer and why.
+    </p>
+    <p>
+      Among women worldwide, adenocarcinoma accounts for 57% of lung cancers. Among men, it is 39%. Squamous cell carcinoma — the subtype most aligned with the smoking-era screening model — accounts for only 12% in women and 25% in men.
+    </p>
+
+    <h3>The Geographic Mismatch</h3>
+    <p>
+      China alone accounted for 37% of global lung cancer cases in 2020 and 39.8% of global mortality. East Asia broadly carries the highest adenocarcinoma incidence rates in the world. Yet USPSTF criteria — the global benchmark — were developed primarily from U.S. and European smoking-cohort data. The highest-burden populations are operating under the lowest-fit screening model.
+    </p>
+  </div>
+</section>
+
+<!-- CORRELATIONS -->
+<section id="correlations">
+  <div class="container">
+    <div class="section-label">Act II — Data-Supported Correlations</div>
+    <h2>Three Correlations That Demand a New Risk Model</h2>
+    <div class="divider"></div>
+
+    <p>
+      These are not hypotheses. Each correlation is supported by existing global epidemiological data and points directly to variables that a reformed screening framework should incorporate.
+    </p>
+
+    <div class="correlation-block">
+      <div class="correlation-number">1</div>
+      <h3>Adenocarcinoma × Never-Smoker × East Asian Women</h3>
+      <p>
+        The convergence of three variables — adenocarcinoma subtype, non-smoking status, and East Asian demographic — represents the clearest emerging risk signature in global NSCLC data. Adenocarcinoma incidence exceeds squamous cell in all 185 tracked countries among women, with the highest absolute rates in East Asia. Air pollution, EGFR mutation prevalence, and hormonal factors are candidate mediators. This population is categorically excluded from standard screening criteria.
+      </p>
+      <p>
+        <strong>Implication:</strong> Ethnicity, sex, and regional air quality exposure should be first-tier variables in a reformed risk model — not secondary adjustments.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Adenocarcinoma</span>
+        <span class="tag">Never-Smoker</span>
+        <span class="tag">East Asia</span>
+        <span class="tag">EGFR Mutation</span>
+        <span class="tag">Air Quality</span>
+      </div>
+    </div>
+
+    <div class="correlation-block">
+      <div class="correlation-number">2</div>
+      <h3>HDI Gradient × Air Pollution × Subtype Shift</h3>
+      <p>
+        Global data shows a clear HDI gradient in NSCLC subtype incidence — higher adenocarcinoma rates in high and very-high HDI countries. Paradoxically, this is not explained by smoking, which is declining in high-HDI populations. The more plausible mediator: specific urban air pollution profiles (fine particulate matter PM2.5, nitrogen dioxide) associated with high-density, high-income cities — particularly in East Asia.
+      </p>
+      <p>
+        <strong>Implication:</strong> Cumulative pollution exposure — quantifiable via satellite and environmental data — is a screenable proxy variable that could expand eligibility identification without requiring self-reported smoking history.
+      </p>
+      <div class="tag-row">
+        <span class="tag">HDI Index</span>
+        <span class="tag">PM2.5 Exposure</span>
+        <span class="tag">Urban Density</span>
+        <span class="tag">Non-Smoking Adenocarcinoma</span>
+      </div>
+    </div>
+
+    <div class="correlation-block">
+      <div class="correlation-number">3</div>
+      <h3>2050 Projection Gap × Static Screening Criteria</h3>
+      <p>
+        Global NSCLC cases are projected to reach 4.62 million annually by 2050 — a near-doubling of today's burden. The majority of that growth will occur in populations outside current screening eligibility: Asia, younger cohorts, women, never-smokers. If screening criteria remain unchanged, the structural gap between who develops lung cancer and who gets screened will widen by an order of magnitude over the next 25 years.
+      </p>
+      <p>
+        <strong>Implication:</strong> This is not a future problem. The policy window to build a data-driven, genomics-augmented screening framework is now — while the Foundation's LCGS study is generating the genetic data infrastructure needed to power it.
+      </p>
+      <div class="tag-row">
+        <span class="tag">2050 Projection</span>
+        <span class="tag">Policy Gap</span>
+        <span class="tag">Genetics Study (LCGS)</span>
+        <span class="tag">Liquid Biopsy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section id="framework">
+  <div class="container">
+    <div class="section-label">Act III — The Proposed Solution</div>
+    <h2>A Data-Driven Screening Reform Framework</h2>
+    <div class="divider"></div>
+
+    <p>
+      The Susan Wojcicki Foundation already has the funding, the partners, and the data infrastructure to build this. What follows is a framework for connecting these assets into a defensible, deployable reformed screening criteria model.
+    </p>
+
+    <table class="framework-table" role="table" aria-label="Screening reform framework">
+      <thead>
+        <tr>
+          <th>Variable Tier</th>
+          <th>Current Criteria</th>
+          <th>Reformed Model</th>
+          <th>Data Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Smoking</strong></td>
+          <td>20 pack-year minimum</td>
+          <td class="td-highlight">Weighted factor, not binary gate</td>
+          <td>Self-report + LCGS genetics</td>
+        </tr>
+        <tr>
+          <td><strong>Age</strong></td>
+          <td>50–80 years only</td>
+          <td class="td-highlight">Risk-adjusted, not age-capped</td>
+          <td>GLOBOCAN trend data</td>
+        </tr>
+        <tr>
+          <td><strong>Sex / Hormonal</strong></td>
+          <td>Not considered</td>
+          <td class="td-highlight">First-tier variable for adenocarcinoma risk</td>
+          <td>IARC subtype study (185 countries)</td>
+        </tr>
+        <tr>
+          <td><strong>Ethnicity</strong></td>
+          <td>Not considered</td>
+          <td class="td-highlight">East Asian ancestry = elevated adenocarcinoma risk</td>
+          <td>LCGS genetics + GLOBOCAN regional data</td>
+        </tr>
+        <tr>
+          <td><strong>Air Pollution</strong></td>
+          <td>Not considered</td>
+          <td class="td-highlight">PM2.5 cumulative exposure as proxy variable</td>
+          <td>WHO / satellite environmental data</td>
+        </tr>
+        <tr>
+          <td><strong>Genetic Risk Score</strong></td>
+          <td>Not applicable</td>
+          <td class="td-highlight">EGFR / KRAS mutation likelihood score</td>
+          <td>LCGS study + 23andMe partnership</td>
+        </tr>
+        <tr>
+          <td><strong>Liquid Biopsy Access</strong></td>
+          <td>Not applicable</td>
+          <td class="td-highlight">Blood-based detection for high-risk never-smokers</td>
+          <td>IARC partnership (in development)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box">
+      <p>
+        The reformed model is not a replacement of clinical judgment — it is a <strong>composite risk score</strong> that integrates genetic, environmental, demographic, and molecular variables into a screening eligibility calculation. The goal: identify the highest-risk individuals regardless of smoking history, and route them to the most appropriate detection method.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <div class="section-label">Act III — Implementation Path</div>
+    <h2>From Data to Deployed Screening Guidelines</h2>
+    <div class="divider"></div>
+
+    <p>
+      The Foundation's existing partnerships and funded initiatives create a credible 3-phase path from epidemiological evidence to updated clinical guidelines.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-phase">Phase 1 · 2026–2027</div>
+        <div class="timeline-title">Build the Evidence Base</div>
+        <p class="timeline-desc">
+          Integrate LCGS genetics study results with GLOBOCAN subtype data and environmental exposure indices. Establish the statistical correlation between non-smoking adenocarcinoma incidence and composite risk variables (ethnicity, sex, PM2.5, EGFR prevalence). Publish as a peer-reviewed risk stratification model.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">Phase 2 · 2027–2029</div>
+        <div class="timeline-title">Validate the Composite Risk Score</div>
+        <p class="timeline-desc">
+          Pilot the reformed screening criteria in partnership with GO2 for Lung Cancer, LUNGevity, and Asian-community health networks. Use the IARC liquid biopsy project as the detection modality for never-smoker high-risk cohorts. Generate real-world sensitivity and specificity data.
+        </p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">Phase 3 · 2029–2031</div>
+        <div class="timeline-title">Submit for Guidelines Review</div>
+        <p class="timeline-desc">
+          Present validated composite risk model to USPSTF, NCCN, and equivalent international bodies (ESMO, Asian cancer societies) with a proposal for reformed, multi-variable screening eligibility criteria. Target adoption in at least two national clinical guidelines by 2032.
+        </p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>"The Foundation already has the funding, the partners, and the data. The missing piece is the analytical framework that connects them. That framework is this."</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="container">
+  <div class="cta-block">
+    <h2>The Window Is Now</h2>
+    <p>
+      The Foundation launched 2 weeks ago with $150M and the right partners. The LCGS study is generating data. The liquid biopsy research is underway. The gap between the science and the policy has never been more visible — or more closeable.
+    </p>
+    <a href="mailto:info@susanwfoundation.org" class="cta-pill" aria-label="Contact the Susan Wojcicki Foundation">Connect With the Foundation →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">NSCLC Screening Reform — Strategic Brief</div>
+  <div class="footer-sub">by <span style="color:#E85A20;">Tatyana Kanzaveli</span></div>
+  <div class="footer-copy">© 2026 Tatyana Kanzaveli. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
